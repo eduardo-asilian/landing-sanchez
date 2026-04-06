@@ -1,0 +1,350 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes barSlide{from{width:0}to{width:48px}}
+
+.sa-nav{animation:slideDown 0.5s ease both;}
+.h-ey{animation:fadeUp 0.6s 0.15s ease both;}
+.h-t{animation:fadeUp 0.65s 0.3s ease both;}
+.h-p{animation:fadeUp 0.65s 0.45s ease both;}
+.h-b{animation:fadeUp 0.6s 0.6s ease both;}
+.trust-bar{animation:fadeIn 0.7s 0.75s ease both;}
+
+.fu{opacity:0;transform:translateY(26px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fu.vis{opacity:1;transform:none;}
+.d1{transition-delay:0s}.d2{transition-delay:0.09s}.d3{transition-delay:0.18s}
+.d4{transition-delay:0.27s}.d5{transition-delay:0.36s}.d6{transition-delay:0.45s}
+
+.sa-nav{display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:64px;background:#fff;border-bottom:0.5px solid #B5D4F4;}
+.logo-mark{width:36px;height:36px;background:#185FA5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;letter-spacing:.3px;flex-shrink:0;}
+.logo-text{font-size:14px;font-weight:500;color:#0C447C;}
+.logo-sub{font-size:11px;color:#888780;}
+.nav-links{display:flex;gap:26px;}
+.nav-links a{font-size:13px;color:#5F5E5A;text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:#185FA5;}
+.nav-cta{background:#185FA5;color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;}
+.nav-cta:hover{background:#0C447C;transform:translateY(-1px);}
+
+.hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;}
+.hero-ov{position:absolute;inset:0;background:rgba(4,44,83,0.82);}
+.hero-content{position:relative;z-index:1;padding:5.5rem 2.5rem 5rem;max-width:680px;}
+.hero-ey{font-size:11px;font-weight:500;color:#85B7EB;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:1rem;}
+.hero-h1{font-size:36px;font-weight:500;color:#E6F1FB;line-height:1.22;margin-bottom:1.25rem;}
+.hero-p{font-size:16px;color:#B5D4F4;line-height:1.72;margin-bottom:2rem;max-width:560px;}
+.btn-w{background:#fff;color:#0C447C;border:none;padding:12px 26px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s,transform .18s;}
+.btn-w:hover{background:#E6F1FB;transform:translateY(-2px);}
+.btn-o{background:transparent;color:#E6F1FB;border:0.5px solid rgba(133,183,235,.7);padding:12px 26px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .2s,transform .18s;}
+.btn-o:hover{border-color:#E6F1FB;transform:translateY(-2px);}
+
+.trust-bar{background:#0C447C;padding:.9rem 2.5rem;display:flex;gap:2.5rem;align-items:center;flex-wrap:wrap;}
+.t-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#B5D4F4;}
+.t-dot{width:5px;height:5px;border-radius:50%;background:#85B7EB;flex-shrink:0;}
+
+section{padding:4rem 2.5rem;}
+.sec-label{font-size:11px;font-weight:500;color:#185FA5;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:.5rem;}
+.sec-h2{font-size:24px;font-weight:500;color:#0C447C;margin-bottom:.4rem;}
+.sec-sub{font-size:15px;color:#5F5E5A;margin-bottom:2.5rem;}
+
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;}
+.srv-card{background:#fff;border:0.5px solid #B5D4F4;border-radius:10px;padding:1.4rem 1.2rem;cursor:default;transition:border-color .25s,transform .25s,box-shadow .25s;}
+.srv-card:hover{border-color:#378ADD;transform:translateY(-5px);}
+.srv-ico{width:40px;height:40px;background:#E6F1FB;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;transition:background .25s;}
+.srv-card:hover .srv-ico{background:#B5D4F4;}
+.srv-ico svg{width:18px;height:18px;stroke:#185FA5;fill:none;stroke-width:1.5;}
+.srv-card h3{font-size:14px;font-weight:500;color:#0C447C;margin-bottom:.45rem;}
+.srv-card p{font-size:13px;color:#5F5E5A;line-height:1.6;}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
+.about-img-wrap{border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative;}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.about-img-wrap:hover img{transform:scale(1.04);}
+.about-badge{position:absolute;bottom:16px;left:16px;background:rgba(4,44,83,.88);border-radius:8px;padding:10px 14px;}
+.about-badge .ab-num{font-size:22px;font-weight:500;color:#E6F1FB;}
+.about-badge .ab-lbl{font-size:11px;color:#85B7EB;margin-top:1px;}
+.sa-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.5rem;}
+.stat{background:#E6F1FB;border-radius:8px;padding:.9rem 1rem;}
+.stat-num{font-size:24px;font-weight:500;color:#185FA5;}
+.stat-lbl{font-size:12px;color:#5F5E5A;margin-top:2px;}
+.pillar{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.p-line{width:3px;min-height:52px;background:#B5D4F4;border-radius:2px;flex-shrink:0;transition:background .25s;}
+.pillar:hover .p-line{background:#185FA5;}
+.p-title{font-size:14px;font-weight:500;color:#0C447C;margin-bottom:3px;}
+.p-text{font-size:13px;color:#5F5E5A;line-height:1.55;}
+
+.team-section{position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;}
+.team-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.team-ov{position:absolute;inset:0;background:rgba(12,68,124,.85);}
+.team-content{position:relative;z-index:1;padding:3.5rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%;}
+.team-text h2{font-size:24px;font-weight:500;color:#E6F1FB;margin-bottom:.75rem;}
+.team-text p{font-size:15px;color:#85B7EB;line-height:1.7;}
+.team-facts{display:flex;flex-direction:column;gap:14px;}
+.team-fact{display:flex;align-items:flex-start;gap:12px;}
+.fact-num{font-size:20px;font-weight:500;color:#E6F1FB;min-width:44px;}
+.fact-lbl{font-size:13px;color:#85B7EB;line-height:1.5;}
+
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cl-card{border:0.5px solid #B5D4F4;border-radius:10px;padding:1.25rem;transition:border-color .25s,transform .25s;cursor:default;background:#fff;}
+.cl-card:hover{border-color:#378ADD;transform:translateY(-3px);}
+.cl-tag{display:inline-block;background:#E6F1FB;color:#185FA5;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:.7rem;}
+.cl-card h4{font-size:14px;font-weight:500;color:#0C447C;margin-bottom:.4rem;}
+.cl-card p{font-size:13px;color:#5F5E5A;line-height:1.6;}
+
+.cta-section{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;}
+.cta-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.cta-ov{position:absolute;inset:0;background:rgba(4,44,83,.9);}
+.cta-content{position:relative;z-index:1;padding:4.5rem 2.5rem;text-align:center;width:100%;}
+.cta-content h2{font-size:28px;font-weight:500;color:#E6F1FB;margin-bottom:.75rem;}
+.cta-content p{font-size:15px;color:#85B7EB;margin-bottom:2rem;}
+.cta-btn-w{background:#fff;color:#0C447C;border:none;padding:13px 32px;border-radius:6px;font-size:15px;font-weight:500;cursor:pointer;margin-right:12px;transition:transform .18s,background .2s;}
+.cta-btn-w:hover{background:#E6F1FB;transform:translateY(-2px);}
+.cta-btn-o{background:transparent;color:#E6F1FB;border:0.5px solid rgba(133,183,235,.7);padding:13px 28px;border-radius:6px;font-size:15px;font-weight:500;cursor:pointer;transition:transform .18s,border-color .2s;}
+.cta-btn-o:hover{border-color:#E6F1FB;transform:translateY(-2px);}
+.cta-info{display:flex;gap:2rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;}
+.cta-info span{font-size:13px;color:#85B7EB;}
+
+.footer{background:#042C53;padding:2.5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;}
+.footer-col h4{font-size:11px;font-weight:500;color:#B5D4F4;letter-spacing:.9px;text-transform:uppercase;margin-bottom:.75rem;}
+.footer-col a{display:block;font-size:13px;color:#85B7EB;text-decoration:none;margin-bottom:6px;transition:color .2s;}
+.footer-col a:hover{color:#E6F1FB;}
+.f-lm{width:32px;height:32px;background:#185FA5;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;margin-right:8px;vertical-align:middle;}
+.f-lt{font-size:14px;font-weight:500;color:#E6F1FB;vertical-align:middle;}
+.f-bottom{background:#042C53;border-top:0.5px solid #0C447C;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center;}
+.f-bottom p,.f-bottom span{font-size:12px;color:#5F5E5A;}
+
+@media(max-width:640px){
+  .about-grid,.team-content,.footer,.cl-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .hero-h1{font-size:26px;}
+}
+</style>
+
+<div style="width:100%;font-family:var(--font-sans);">
+
+<nav class="sa-nav">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="logo-mark">S&A</div>
+    <div><div class="logo-text">Sánchez y Asociados</div><div class="logo-sub">Estudio Contable</div></div>
+  </div>
+  <div class="nav-links">
+    <a href="#">Servicios</a>
+    <a href="#">El estudio</a>
+    <a href="#">Clientes</a>
+    <a href="#">Novedades</a>
+  </div>
+  <button class="nav-cta">Contactar</button>
+</nav>
+
+<div class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" alt="" />
+  <div class="hero-ov"></div>
+  <div class="hero-content">
+    <div class="hero-ey h-ey">Estudio Contable · Buenos Aires, Argentina</div>
+    <h1 class="hero-h1 h-t">Asesoramiento contable e impositivo para particulares y empresas</h1>
+    <p class="hero-p h-p">Más de 20 años de trayectoria acompañando a personas, profesionales y PyMEs en el cumplimiento de sus obligaciones fiscales y en la gestión ordenada de sus finanzas.</p>
+    <div class="h-b" style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn-w">Solicitar una consulta</button>
+      <button class="btn-o">Conocer los servicios</button>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="t-item"><div class="t-dot"></div>Matriculado ante el CPCECABA</div>
+  <div class="t-item"><div class="t-dot"></div>Profesional habilitado ante AFIP</div>
+  <div class="t-item"><div class="t-dot"></div>Atención personalizada</div>
+  <div class="t-item"><div class="t-dot"></div>Actualizados en normativa vigente</div>
+</div>
+
+<section style="background:#fff;">
+  <div class="fu">
+    <div class="sec-label">Nuestros servicios</div>
+    <h2 class="sec-h2">Cobertura integral</h2>
+    <p class="sec-sub">Atendemos todas las necesidades contables, impositivas y laborales de nuestros clientes.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card fu d1">
+      <div class="srv-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h5M8 16h3"/></svg></div>
+      <h3>Liquidación de impuestos</h3>
+      <p>Ganancias, Bienes Personales, IVA, Ingresos Brutos. Presentaciones ante AFIP y organismos provinciales.</p>
+    </div>
+    <div class="srv-card fu d2">
+      <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h3>Contabilidad general</h3>
+      <p>Registración contable, estados financieros, balances y libros obligatorios para personas jurídicas.</p>
+    </div>
+    <div class="srv-card fu d3">
+      <div class="srv-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4"/><path d="M16 19l2 2 4-4"/></svg></div>
+      <h3>Liquidación de sueldos</h3>
+      <p>Liquidaciones mensuales, aguinaldo, vacaciones, altas y bajas en ANSES. Cumplimiento de convenios.</p>
+    </div>
+    <div class="srv-card fu d4">
+      <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Monotributo y autónomos</h3>
+      <p>Alta, recategorización y baja de monotributo. Asesoramiento a profesionales y trabajadores independientes.</p>
+    </div>
+    <div class="srv-card fu d5">
+      <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <h3>Planificación fiscal</h3>
+      <p>Análisis de la situación impositiva y estrategias legales para optimizar la carga tributaria.</p>
+    </div>
+    <div class="srv-card fu d6">
+      <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h3>Constitución de empresas</h3>
+      <p>Apertura de SRL y SAS, inscripciones impositivas y asesoramiento inicial para nuevos emprendedores.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#F1EFE8;">
+  <div class="about-grid">
+    <div>
+      <div class="fu">
+        <div class="sec-label">El estudio</div>
+        <h2 class="sec-h2">Un estudio de confianza, con trayectoria</h2>
+        <p style="font-size:15px;color:#444441;line-height:1.7;margin-top:.75rem;margin-bottom:1rem;">El Estudio Sánchez y Asociados fue fundado con el objetivo de brindar un servicio contable riguroso y personalizado, lejos del anonimato de las grandes firmas.</p>
+        <p style="font-size:15px;color:#444441;line-height:1.7;margin-bottom:1.5rem;">Trabajamos con un enfoque preventivo: anticiparnos a los problemas antes de que ocurran, y acompañar a nuestros clientes en cada etapa de su actividad económica.</p>
+      </div>
+      <div class="sa-stats fu" id="stats-section">
+        <div class="stat"><div class="stat-num" id="s1">+20</div><div class="stat-lbl">Años de experiencia</div></div>
+        <div class="stat"><div class="stat-num" id="s2">+150</div><div class="stat-lbl">Clientes activos</div></div>
+        <div class="stat"><div class="stat-num" id="s3">100%</div><div class="stat-lbl">Atención directa</div></div>
+        <div class="stat"><div class="stat-num">CABA</div><div class="stat-lbl">Sede principal</div></div>
+      </div>
+    </div>
+    <div class="fu about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="Documentos contables" />
+      <div class="about-badge">
+        <div class="ab-num">+20 años</div>
+        <div class="ab-lbl">de trayectoria profesional</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="fu">
+    <div class="pillar"><div class="p-line"></div><div><div class="p-title">Responsabilidad profesional</div><div class="p-text">Cada presentación se revisa con rigor técnico y se entrega dentro de los plazos establecidos.</div></div></div>
+    <div class="pillar"><div class="p-line"></div><div><div class="p-title">Comunicación clara</div><div class="p-text">Explicamos la situación impositiva en términos simples, sin tecnicismos innecesarios.</div></div></div>
+    <div class="pillar"><div class="p-line"></div><div><div class="p-title">Actualización permanente</div><div class="p-text">En un contexto normativo cambiante, estamos al día con cada resolución de AFIP y AGIP.</div></div></div>
+    <div class="pillar"><div class="p-line"></div><div><div class="p-title">Relación a largo plazo</div><div class="p-text">Buscamos ser el estudio contable de por vida de nuestros clientes, no un proveedor puntual.</div></div></div>
+  </div>
+</section>
+
+<div class="team-section">
+  <img class="team-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="" />
+  <div class="team-ov"></div>
+  <div class="team-content">
+    <div class="team-text fu">
+      <h2>¿A quiénes asesoramos?</h2>
+      <p>Trabajamos con perfiles diversos — desde personas físicas hasta empresas en pleno crecimiento — con el mismo nivel de atención y compromiso en cada caso.</p>
+    </div>
+    <div class="team-facts fu">
+      <div class="team-fact"><div class="fact-num">01</div><div class="fact-lbl"><strong style="color:#E6F1FB;font-weight:500;">Personas y profesionales.</strong> Monotributistas, autónomos y empleados con obligación de presentar Ganancias.</div></div>
+      <div class="team-fact"><div class="fact-num">02</div><div class="fact-lbl"><strong style="color:#E6F1FB;font-weight:500;">PyMEs y sociedades.</strong> SRL, SAS y SA con necesidad de contabilidad ordenada y gestión mensual.</div></div>
+      <div class="team-fact"><div class="fact-num">03</div><div class="fact-lbl"><strong style="color:#E6F1FB;font-weight:500;">Emprendedores.</strong> Desde la constitución de la empresa hasta las primeras declaraciones impositivas.</div></div>
+    </div>
+  </div>
+</div>
+
+<section style="background:#fff;">
+  <div class="fu">
+    <div class="sec-label">Servicios por perfil</div>
+    <h2 class="sec-h2">Soluciones según su necesidad</h2>
+  </div>
+  <div class="cl-grid" style="margin-top:2rem;">
+    <div class="cl-card fu d1">
+      <span class="cl-tag">Particulares</span>
+      <h4>Personas y profesionales independientes</h4>
+      <p>Monotributistas, autónomos, empleados con obligaciones de presentar Ganancias o Bienes Personales.</p>
+    </div>
+    <div class="cl-card fu d2">
+      <span class="cl-tag">Empresas</span>
+      <h4>PyMEs y sociedades</h4>
+      <p>SRL, SAS, SA y unipersonales con necesidad de contabilidad ordenada, gestión de sueldos y cumplimiento fiscal mensual.</p>
+    </div>
+    <div class="cl-card fu d3">
+      <span class="cl-tag">Emprendedores</span>
+      <h4>Nuevos negocios y startups</h4>
+      <p>Acompañamos desde la constitución de la sociedad hasta la primera declaración impositiva, con asesoramiento inicial incluido.</p>
+    </div>
+    <div class="cl-card fu d4">
+      <span class="cl-tag">Profesionales</span>
+      <h4>Médicos, arquitectos, abogados y más</h4>
+      <p>Especialistas en la situación fiscal de profesionales universitarios: honorarios, retenciones, deducciones y alícuotas diferenciales.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <img class="cta-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="" />
+  <div class="cta-ov"></div>
+  <div class="cta-content fu">
+    <h2>¿Querés ordenar tu situación impositiva?</h2>
+    <p>Contactanos para una primera consulta sin cargo. Te respondemos en menos de 24 horas.</p>
+    <div>
+      <button class="cta-btn-w">Escribirnos por WhatsApp</button>
+      <button class="cta-btn-o">Enviar un correo</button>
+    </div>
+    <div class="cta-info">
+      <span>estudio@sanchezasociados.com.ar</span>
+      <span>+54 11 XXXX-XXXX</span>
+      <span>Av. Corrientes XXXX, CABA</span>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>
+    <div><span class="f-lm">S&A</span><span class="f-lt">Sánchez y Asociados</span></div>
+    <p class="footer-col" style="margin-top:.75rem;font-size:13px;color:#85B7EB;line-height:1.7;">Estudio contable profesional con sede en Buenos Aires. Matrícula CPCECABA.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Servicios</h4>
+    <a href="#">Impuestos</a><a href="#">Contabilidad</a><a href="#">Sueldos</a><a href="#">Monotributo</a><a href="#">Empresas</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <a href="#">WhatsApp</a><a href="#">Correo electrónico</a><a href="#">Oficina</a><a href="#">Novedades AFIP</a>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2025 Estudio Sánchez y Asociados · Todos los derechos reservados</p>
+  <span>Versión demo</span>
+</div>
+
+</div>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+function countUp(el, target, pre, suf, dur) {
+  const t0 = Date.now();
+  const run = () => {
+    const p = Math.min((Date.now()-t0)/dur, 1);
+    const e = 1-Math.pow(1-p,3);
+    el.textContent = pre + Math.round(e*target) + suf;
+    if (p < 1) requestAnimationFrame(run);
+    else el.textContent = pre + target + suf;
+  };
+  run();
+}
+
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      countUp(document.getElementById('s1'), 20, '+', '', 1200);
+      countUp(document.getElementById('s2'), 150, '+', '', 1400);
+      countUp(document.getElementById('s3'), 100, '', '%', 1000);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const st = document.getElementById('stats-section');
+if (st) statsObs.observe(st);
+</script>
